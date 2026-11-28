@@ -4,11 +4,13 @@ Personal portfolio site — deployed via GitOps on k3s (Hetzner).
 
 ## Access
 
-- **SSH:** `ssh k3s` (root@k3s.tailba717.ts.net, Tailscale only; Falkenstein)
-- **kubectl:** https://k3s.tailba717.ts.net:6443 (Tailscale only)
-- **ArgoCD:** https://argocd.tailba717.ts.net (Tailscale only)
-- **Grafana:** https://grafana.tailba717.ts.net (Tailscale only)
+- **SSH:** `ssh k3s` (root@k3s.<tailnet>.ts.net, Tailscale only; Falkenstein)
+- **kubectl:** https://k3s.<tailnet>.ts.net:6443 (Tailscale only)
+- **ArgoCD:** https://argocd.<tailnet>.ts.net (Tailscale only)
+- **Grafana:** https://grafana.<tailnet>.ts.net (Tailscale only)
 - **Site:** https://christian-wallace.com
+
+`<tailnet>` is the tailnet name, shown in the Tailscale admin console and in `k3s/config.yaml`.
 
 ## Hard Rule: Infrastructure as Code Only
 
@@ -29,5 +31,5 @@ Every infra change goes through code in this repo — never the Hetzner/Cloudfla
 - **GitOps:** ArgoCD (auto-sync + self-heal)
 - **CI/CD:** GitHub Actions (actions pinned to commit SHAs) — validates HTML (html-validate) and links (lychee), builds the image, fails on fixable HIGH/CRITICAL Trivy findings; on main only, pushes to GHCR, updates image tag + change-cause annotation in `manifests/site/deployment.yaml`, commits back
 - **Site:** nginx:alpine (non-root, port 8080), HTML in `site/`
-- **Observability:** kube-prometheus-stack in `monitoring` namespace; Grafana at grafana.tailba717.ts.net. Alertmanager routes alerts to Discord and pings healthchecks.io every minute from `Watchdog` (dead man's switch); both URLs live in the `alertmanager-discord` Secret, sourced from `op://K3s/alertmanager-discord/{webhook-url,healthchecks-url}`
+- **Observability:** kube-prometheus-stack in `monitoring` namespace; Grafana at grafana.<tailnet>.ts.net. Alertmanager routes alerts to Discord and pings healthchecks.io every minute from `Watchdog` (dead man's switch); both URLs live in the `alertmanager-discord` Secret, sourced from `op://K3s/alertmanager-discord/{webhook-url,healthchecks-url}`
 - **Uptime monitoring:** UptimeRobot HTTP monitor on https://christian-wallace.com, managed as `uptimerobot_monitor.site` in `terraform/main.tf`. Its `assigned_alert_contacts` must list every contact that should be notified; leaving one out removes it. API key is the `uptimerobot_api_key` workspace variable, sourced from `op://K3s/uptimerobot/api-key`
