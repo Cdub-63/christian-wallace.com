@@ -41,19 +41,34 @@
     border-bottom: 1px solid #e2e8f0;
     font-size: 9pt;
   }
-  .screen-nav a { color: #1d4ed8; text-decoration: none; }
-  .screen-nav a:hover { text-decoration: underline; }
+  .screen-nav a { color: #111; text-decoration: none; letter-spacing: 0.08em; }
+  .screen-nav a:hover { color: #9a7a3e; }
   .screen-nav button {
-    font-size: 8.5pt;
-    padding: 0.3rem 0.75rem;
-    background: #1d4ed8;
-    color: white;
+    font-size: 8pt;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 0.45rem 0.9rem;
+    background: #0b0a09;
+    color: #e2c58f;
     border: none;
-    border-radius: 4px;
     cursor: pointer;
   }
-  .screen-nav button:hover { background: #1e40af; }
+  .screen-nav button:hover { background: #26221d; }
   @media print { .screen-nav { display: none; } }
+  @media screen {
+    html { background: radial-gradient(1200px 600px at 85% -10%, rgba(201, 169, 110, 0.09), transparent 60%), #0b0a09; }
+    body {
+      background: #fff;
+      margin: 3rem auto;
+      padding: 0.3in 0.5in 0.4in;
+      box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
+      outline: 1px solid rgba(201, 169, 110, 0.4);
+      outline-offset: 14px;
+    }
+  }
+  @media screen and (max-width: 8.5in) {
+    body { margin: 0; padding: 1rem; outline: 0; }
+  }
 
   h1 {
     font-size: 17pt;

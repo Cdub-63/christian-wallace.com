@@ -5,10 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Engineering — Christian D Wallace</title>
   <meta name="description" content="Senior SRE with 10 years in networking and cloud platform engineering, running Instructure&#x27;s multi-region Kubernetes platform: 40 EKS clusters across 8 AWS regions.">
+  <meta name="theme-color" content="#0b0a09">
   <link rel="canonical" href="https://christian-wallace.com/engineering.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Christian D Wallace">
   <meta property="og:title" content="Engineering — Christian D Wallace">
@@ -20,297 +23,242 @@
   <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      line-height: 1.6;
-    }
-
-    a { color: #1d4ed8; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    nav {
-      padding: 1.25rem 2rem;
-      border-bottom: 1px solid #e2e8f0;
-      background: #ffffff;
-    }
-
-    nav a {
-      font-size: 0.875rem;
-      color: #475569;
-    }
-
-    nav a:hover { color: #0f172a; text-decoration: none; }
-
-    .page {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 3rem 2rem 5rem;
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
-    }
-
-    .hero .subtitle {
-      font-size: 1rem;
-      color: #475569;
-      margin-bottom: 1.5rem;
-    }
-
-    .hero p {
-      font-size: 0.975rem;
-      color: #334155;
-      max-width: 640px;
-    }
-
-    .divider {
-      width: 36px;
-      height: 2px;
-      background: #1d4ed8;
-      margin: 2.5rem 0;
-    }
-
-    section { margin-bottom: 3rem; }
-
-    h2 {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: #94a3b8;
-      margin-bottom: 1.25rem;
-    }
-
-    .highlight-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      grid-template-columns: 1fr auto;
+      gap: 4rem;
+      align-items: end;
     }
 
-    .highlight-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 1.25rem;
+    .hero-grid .display { margin: 1.5rem 0 2rem; }
+
+    .section.first { border-top: 0; }
+
+    .hero-photo {
+      width: 180px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      filter: saturate(0.85);
+      outline: 1px solid rgba(201, 169, 110, 0.45);
+      outline-offset: 10px;
     }
 
-    .highlight-card .stat {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: #1d4ed8;
-      letter-spacing: -0.02em;
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .stat {
+      padding: 2rem 1.25rem 2rem 0;
+    }
+
+    .stat + .stat { padding-left: 1.25rem; border-left: 1px solid var(--line); }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: clamp(2.75rem, 5vw, 4rem);
       line-height: 1;
-      margin-bottom: 0.3rem;
+      color: var(--gold-bright);
+      font-variant-numeric: lining-nums;
+      margin-bottom: 0.75rem;
     }
 
-    .highlight-card .desc {
-      font-size: 0.825rem;
-      color: #475569;
+    .stat-desc { font-size: 0.8rem; line-height: 1.55; color: var(--muted); }
+
+    .work { list-style: none; }
+
+    .work li {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .work-item {
-      display: flex;
-      gap: 1.25rem;
-      margin-bottom: 1.75rem;
+    .work li:first-child { padding-top: 0; }
+    .work li:last-child { border-bottom: 0; }
+
+    .work h3 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
     }
 
-    .work-item:last-child { margin-bottom: 0; }
+    .work p { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
 
-    .work-dot {
-      flex-shrink: 0;
-      width: 8px;
-      height: 8px;
-      background: #1d4ed8;
-      border-radius: 50%;
-      margin-top: 0.45rem;
+    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+
+    .stack div {
+      padding: 1.25rem 0;
+      border-bottom: 1px solid var(--line);
     }
 
-    .work-item h3 {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-
-    .work-item p {
-      font-size: 0.85rem;
-      color: #475569;
-    }
-
-    .stack-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-      gap: 0.75rem;
-    }
-
-    .stack-group {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 1rem;
-    }
-
-    .stack-group .category {
+    .stack dt {
       font-size: 0.7rem;
-      font-weight: 700;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #94a3b8;
+      color: var(--gold);
       margin-bottom: 0.5rem;
     }
 
-    .stack-group .items {
-      font-size: 0.825rem;
-      color: #334155;
-      line-height: 1.7;
+    .stack dd { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+
+    @media (max-width: 960px) {
+      .stats { grid-template-columns: repeat(3, 1fr); }
+      .stat:nth-child(4) { padding-left: 0; border-left: 0; }
+      .stat:nth-child(n+4) { border-top: 1px solid var(--line); }
     }
 
-    .footer-links {
-      display: flex;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    .footer-links a {
-      font-size: 0.875rem;
-      font-weight: 500;
-      color: #1d4ed8;
-    }
-
-    @media (max-width: 560px) {
-      .highlight-grid { grid-template-columns: 1fr; }
+    @media (max-width: 760px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-photo { order: -1; width: 140px; margin-left: 10px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(n) { padding: 1.5rem 1rem 1.5rem 0; border-left: 0; border-top: 0; }
+      .stat:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--line); }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+      .stack { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<nav><a href="/">← Home</a></nav>
+<header class="site-header reveal">
+  <a href="/" class="monogram" aria-label="Home">C<span>&middot;</span>W</a>
+  <nav class="site-nav">
+    <a href="/engineering.html" aria-current="page">Engineering</a>
+    <a href="/human.html">Human</a>
+    <a href="/resume.html">Resume</a>
+  </nav>
+</header>
 
-<div class="page">
+<main class="page">
 
-  <div class="hero">
-    <img src="/images/headshot.webp" class="headshot" alt="Christian D Wallace">
-    <h1>Christian D Wallace</h1>
-    <p class="subtitle">Senior Site Reliability Engineer · Chicago, IL</p>
-    <p>10 years of experience combining deep networking with modern cloud platform engineering. I operate Instructure's multi-region Kubernetes platform, powering Canvas LMS for tens of millions of learners worldwide, and I'm known for owning multi-region migrations end-to-end and building the reusable infrastructure application teams build on.</p>
+  <div class="page-hero hero-grid">
+    <div>
+      <p class="eyebrow reveal d1">Senior Site Reliability Engineer &middot; Chicago, IL</p>
+      <h1 class="display reveal d2">Platforms that <em>hold</em> at scale.</h1>
+      <p class="lede reveal d3">10 years of experience combining deep networking with modern cloud platform engineering. I operate Instructure's multi-region Kubernetes platform, powering Canvas LMS for tens of millions of learners worldwide, and I'm known for owning multi-region migrations end-to-end and building the reusable infrastructure application teams build on.</p>
+    </div>
+    <img src="/images/headshot.webp" class="hero-photo reveal d3" alt="Christian D Wallace" width="300" height="400">
   </div>
 
-  <div class="divider"></div>
+  <section class="stats reveal d4" aria-label="By the numbers">
+    <div class="stat">
+      <div class="stat-num">40</div>
+      <div class="stat-desc">EKS clusters across 8 production AWS regions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">433</div>
+      <div class="stat-desc">Active service deployments on ArgoCD GitOps</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">34</div>
+      <div class="stat-desc">Transit Gateways migrated across 9 regions with zero customer impact</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">60%</div>
+      <div class="stat-desc">Bandwidth reduction via VPN split-tunneling at Trevipay</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0</div>
+      <div class="stat-desc">Customer-impacting incidents on the Transit Gateway mesh since cutover</div>
+    </div>
+  </section>
 
-  <section>
-    <h2>By the numbers</h2>
-    <div class="highlight-grid">
-      <div class="highlight-card">
-        <div class="stat">40</div>
-        <div class="desc">EKS clusters across 8 production AWS regions</div>
-      </div>
-      <div class="highlight-card">
-        <div class="stat">433</div>
-        <div class="desc">Active service deployments on ArgoCD GitOps</div>
-      </div>
-      <div class="highlight-card">
-        <div class="stat">34</div>
-        <div class="desc">Transit Gateways migrated across 9 regions with zero customer impact</div>
-      </div>
-      <div class="highlight-card">
-        <div class="stat">60%</div>
-        <div class="desc">Bandwidth reduction via VPN split-tunneling at Trevipay</div>
-      </div>
-      <div class="highlight-card">
-        <div class="stat">0</div>
-        <div class="desc">Customer-impacting incidents on the Transit Gateway mesh since cutover</div>
+  <section class="section first">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">01</span>What I&#8217;ve shipped</h2>
+      <ol class="work">
+        <li>
+          <div>
+            <h3>Internal Developer Platform at Instructure</h3>
+            <p>Built "Trigger," Instructure's internal developer platform powering Canvas LMS across 40 EKS clusters in 8 AWS regions with 433 active service deployments on Akuity-managed ArgoCD GitOps, Helm/Kustomize, and Kyverno policy-as-code. Now building Trigger's next-generation deployment API on Node.js/Express and MongoDB, replacing the legacy internal PaaS it runs on.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Company-wide Zero-Trust Access Modernization</h3>
+            <p>Migrated to AppGate ZTNA to replace scattered SSH keys, a legacy Teleport VPN, and the GlobalProtect client VPN, eliminating the HQ routing bottleneck. Also rolled out ArgoCD Okta SSO via SCIM and HashiCorp Vault, giving every engineer centrally managed, auditable access.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>AWS Transit Gateway Mesh Migration</h3>
+            <p>Architected and built Instructure's AWS Transit Gateway mesh with Terraform and Ruby, migrating off a self-hosted VyOS mesh running iBGP and OSPF with zero customer downtime. The mesh has had zero customer-impacting incidents since cutover. Also led a fleet-wide TGW security-group referencing rollout across 34 TGWs in 9 regions, trimming thousands of CIDR-based rules.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Org-wide Security Tooling &amp; Incident Response</h3>
+            <p>Designed org-wide security tooling, including CrowdStrike CSPM, Wiz, and AWS Config StackSets. When that tooling caught an active post-compromise incident, used it to trace what changed and tuned AWS WAF rules in real time to contain the attack, then led the migration to Signal Sciences for longer-term WAF coverage.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>Observability, CI/CD &amp; IAM</h3>
+            <p>Own observability and CI/CD strategy, spanning Datadog/Observe dashboards, GitHub/Gerrit for version control, and Jenkins/GitHub Actions pipelines that give every team a paved-road way to ship and debug safely. Architected network/IAM for new AWS LZA accounts end-to-end, replacing one-off account requests with a group-based access model every team onboards through.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">02</span>Technical stack</h2>
+      <dl class="stack">
+        <div>
+          <dt>Cloud / AWS</dt>
+          <dd>AWS Organizations · LZA · IAM Identity Center · VPC/IPAM · EKS · CloudFront</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>IDP · Kubernetes · ArgoCD · Akuity · Helm · Kustomize · Kyverno · Policy-as-Code · On-Call · Incident Response</dd>
+        </div>
+        <div>
+          <dt>IaC &amp; CI/CD</dt>
+          <dd>Terraform · Terraform Cloud · Ansible · GitOps · Jenkins · GitHub Actions</dd>
+        </div>
+        <div>
+          <dt>Security</dt>
+          <dd>Zero-Trust · Okta SSO/SCIM · HashiCorp Vault · CrowdStrike CSPM · Wiz · AWS WAFv2 · Signal Sciences · AWS Config · StackSets</dd>
+        </div>
+        <div>
+          <dt>Networking</dt>
+          <dd>AWS Transit Gateway · BGP · OSPF · IPsec · Site-to-Site VPN · SD-WAN · Cisco ACI · AppGate ZTNA</dd>
+        </div>
+        <div>
+          <dt>Observability</dt>
+          <dd>Observe (OPAL) · Datadog · Prometheus · Grafana · OpenMetrics · Splunk · OpenTelemetry · CloudZero</dd>
+        </div>
+        <div>
+          <dt>Languages</dt>
+          <dd>Go · Python · Ruby · HCL · Bash · Node.js · SQL</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">03</span>Elsewhere</h2>
+      <div class="links">
+        <a href="/resume.html" class="arrow-link">Full resume</a>
+        <a href="https://github.com/Cdub-63" class="arrow-link external" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/christian-wallace-782902124" class="arrow-link external" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       </div>
     </div>
   </section>
 
-  <section>
-    <h2>What I&#8217;ve shipped</h2>
-    <div class="work-item">
-      <div class="work-dot"></div>
-      <div>
-        <h3>Internal Developer Platform at Instructure</h3>
-        <p>Built "Trigger," Instructure's internal developer platform powering Canvas LMS across 40 EKS clusters in 8 AWS regions with 433 active service deployments on Akuity-managed ArgoCD GitOps, Helm/Kustomize, and Kyverno policy-as-code. Now building Trigger's next-generation deployment API on Node.js/Express and MongoDB, replacing the legacy internal PaaS it runs on.</p>
-      </div>
-    </div>
-    <div class="work-item">
-      <div class="work-dot"></div>
-      <div>
-        <h3>Company-wide Zero-Trust Access Modernization</h3>
-        <p>Migrated to AppGate ZTNA to replace scattered SSH keys, a legacy Teleport VPN, and the GlobalProtect client VPN, eliminating the HQ routing bottleneck. Also rolled out ArgoCD Okta SSO via SCIM and HashiCorp Vault, giving every engineer centrally managed, auditable access.</p>
-      </div>
-    </div>
-    <div class="work-item">
-      <div class="work-dot"></div>
-      <div>
-        <h3>AWS Transit Gateway Mesh Migration</h3>
-        <p>Architected and built Instructure's AWS Transit Gateway mesh with Terraform and Ruby, migrating off a self-hosted VyOS mesh running iBGP and OSPF with zero customer downtime. The mesh has had zero customer-impacting incidents since cutover. Also led a fleet-wide TGW security-group referencing rollout across 34 TGWs in 9 regions, trimming thousands of CIDR-based rules.</p>
-      </div>
-    </div>
-    <div class="work-item">
-      <div class="work-dot"></div>
-      <div>
-        <h3>Org-wide Security Tooling &amp; Incident Response</h3>
-        <p>Designed org-wide security tooling, including CrowdStrike CSPM, Wiz, and AWS Config StackSets. When that tooling caught an active post-compromise incident, used it to trace what changed and tuned AWS WAF rules in real time to contain the attack, then led the migration to Signal Sciences for longer-term WAF coverage.</p>
-      </div>
-    </div>
-    <div class="work-item">
-      <div class="work-dot"></div>
-      <div>
-        <h3>Observability, CI/CD &amp; IAM</h3>
-        <p>Own observability and CI/CD strategy, spanning Datadog/Observe dashboards, GitHub/Gerrit for version control, and Jenkins/GitHub Actions pipelines that give every team a paved-road way to ship and debug safely. Architected network/IAM for new AWS LZA accounts end-to-end, replacing one-off account requests with a group-based access model every team onboards through.</p>
-      </div>
-    </div>
-  </section>
+</main>
 
-  <section>
-    <h2>Technical stack</h2>
-    <div class="stack-grid">
-      <div class="stack-group">
-        <div class="category">Cloud / AWS</div>
-        <div class="items">AWS Organizations · LZA · IAM Identity Center · VPC/IPAM · EKS · CloudFront</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">Platform</div>
-        <div class="items">IDP · Kubernetes · ArgoCD · Akuity · Helm · Kustomize · Kyverno · Policy-as-Code · On-Call · Incident Response</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">IaC &amp; CI/CD</div>
-        <div class="items">Terraform · Terraform Cloud · Ansible · GitOps · Jenkins · GitHub Actions</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">Security</div>
-        <div class="items">Zero-Trust · Okta SSO/SCIM · HashiCorp Vault · CrowdStrike CSPM · Wiz · AWS WAFv2 · Signal Sciences · AWS Config · StackSets</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">Networking</div>
-        <div class="items">AWS Transit Gateway · BGP · OSPF · IPsec · Site-to-Site VPN · SD-WAN · Cisco ACI · AppGate ZTNA</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">Observability</div>
-        <div class="items">Observe (OPAL) · Datadog · Prometheus · Grafana · OpenMetrics · Splunk · OpenTelemetry · CloudZero</div>
-      </div>
-      <div class="stack-group">
-        <div class="category">Languages</div>
-        <div class="items">Go · Python · Ruby · HCL · Bash · Node.js · SQL</div>
-      </div>
-    </div>
-  </section>
+<footer class="site-footer">
+  <span>&copy; 2026 Christian D Wallace</span>
+  <span>Served from a k3s cluster in Falkenstein, deployed by <a href="https://github.com/Cdub-63/christian-wallace.com" target="_blank" rel="noopener noreferrer">GitOps</a></span>
+</footer>
 
-  <section>
-    <h2>Links</h2>
-    <div class="footer-links">
-      <a href="/resume.html">Full Resume</a>
-      <a href="https://github.com/Cdub-63" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      <a href="https://linkedin.com/in/christian-wallace-782902124" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </div>
-  </section>
-
-</div>
 </body>
 </html>
