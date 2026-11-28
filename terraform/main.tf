@@ -59,6 +59,32 @@ resource "cloudflare_zone_settings_override" "zone" {
     always_use_https = "on"
     ssl              = "strict"
     min_tls_version  = "1.2"
+    tls_1_3          = "on"
+    security_level   = "medium"
+    browser_check    = "on"
+  }
+}
+
+# Free plan allows one rule with a fixed 10s period and 10s block. A real page view is under 10 requests.
+resource "cloudflare_ruleset" "rate_limit" {
+  zone_id     = var.cloudflare_zone_id
+  name        = "Per-IP rate limit"
+  description = "Blocks a single IP flooding the origin"
+  kind        = "zone"
+  phase       = "http_ratelimit"
+
+  rules {
+    action      = "block"
+    expression  = "(http.request.uri.path contains \"/\")"
+    description = "60 requests per 10s per IP"
+    enabled     = true
+
+    ratelimit {
+      characteristics     = ["cf.colo.id", "ip.src"]
+      period              = 10
+      requests_per_period = 60
+      mitigation_timeout  = 10
+    }
   }
 }
 
