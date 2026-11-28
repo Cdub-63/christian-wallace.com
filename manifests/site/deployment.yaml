@@ -4,7 +4,7 @@ metadata:
   name: site
   namespace: default
   annotations:
-    kubernetes.io/change-cause: "75300aeacea8999aefa75b66dbb133a930319e04"
+    kubernetes.io/change-cause: "56eb74f92303d869ccf2ee1b779ca9b90ac5ef64"
 spec:
   selector:
     matchLabels:
@@ -25,7 +25,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: nginx
-          image: ghcr.io/cdub-63/christian-wallace-site:75300aeacea8999aefa75b66dbb133a930319e04
+          image: ghcr.io/cdub-63/christian-wallace-site:56eb74f92303d869ccf2ee1b779ca9b90ac5ef64
           ports:
             - containerPort: 8080
           readinessProbe:
