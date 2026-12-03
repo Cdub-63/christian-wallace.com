@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>atlas: a self-run home media server | Christian D Wallace</title>
+  <meta name="description" content="Wiping StartOS off a Librem Mini and rebuilding it as atlas, a tailnet-only Ubuntu home media server running Jellyfin, Immich and Nextcloud with immutable offsite backups and alerts that cannot fail silently.">
+  <meta name="theme-color" content="#0b0a09">
+  <link rel="canonical" href="https://christian-wallace.com/atlas.html">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Christian D Wallace">
+  <meta property="og:title" content="atlas: a self-run home media server | Christian D Wallace">
+  <meta property="og:description" content="Wiping StartOS off a Librem Mini and rebuilding it as atlas, a tailnet-only Ubuntu home media server running Jellyfin, Immich and Nextcloud with immutable offsite backups and alerts that cannot fail silently.">
+  <meta property="og:url" content="https://christian-wallace.com/atlas.html">
+  <meta property="og:image" content="https://christian-wallace.com/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .section.first { border-top: 0; }
+
+    .page-hero .display { font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: 1; margin: 0.5rem 0 0.5rem; }
+
+    .eyebrow a { border-bottom: 1px solid var(--line-strong); transition: color 0.3s var(--ease); }
+    .eyebrow a:hover { color: var(--gold-bright); }
+
+    .prose { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
+    .prose + .prose { margin-top: 1rem; }
+
+    .figure { margin: 0; }
+
+    .figure svg {
+      display: block;
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 0.5rem;
+    }
+
+    .figure figcaption { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); max-width: 44rem; }
+
+    .dg-box { fill: var(--surface-2); stroke: rgba(236, 224, 202, 0.2); stroke-width: 1; }
+    .dg-gold { fill: var(--surface-2); stroke: #c9a96e; stroke-width: 1.25; }
+    .dg-group { fill: none; stroke: rgba(236, 224, 202, 0.2); stroke-width: 1; stroke-dasharray: 4 4; }
+    .dg-line { fill: none; stroke: #a8a094; stroke-width: 1.25; }
+    .dg-arrow { fill: #a8a094; }
+    .dg-t { fill: #efe8dc; font-family: var(--sans); font-size: 13px; text-anchor: middle; }
+    .dg-s { fill: #a8a094; font-family: var(--sans); font-size: 11px; text-anchor: middle; }
+    .dg-l { fill: #c9a96e; font-family: var(--sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+
+    .list { list-style: none; max-width: 44rem; }
+
+    .list li {
+      position: relative;
+      padding: 0.9rem 0 0.9rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .list li:first-child { padding-top: 0; }
+    .list li:first-child::before { top: 0.65rem; }
+    .list li:last-child { border-bottom: 0; }
+
+    .list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.55rem;
+      width: 0.6rem;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .work { list-style: none; }
+
+    .work li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    .work li:first-child { padding-top: 0; }
+    .work li:last-child { border-bottom: 0; }
+
+    .work h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .work p { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
+
+    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
+
+    .stack div { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
+
+    .stack dt {
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .stack dd { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+
+    @media (max-width: 760px) {
+      .stack { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header reveal">
+  <a href="/" class="monogram" aria-label="Home">C<span>&middot;</span>W</a>
+  <nav class="site-nav">
+    <a href="/engineering.html" aria-current="page">Engineering</a>
+    <a href="/human.html">Human</a>
+    <a href="/resume.html">Resume</a>
+  </nav>
+</header>
+
+<main class="page">
+
+  <div class="page-hero">
+    <p class="eyebrow reveal d1"><a href="/engineering.html">Engineering</a> &middot; Homelab</p>
+    <h1 class="display reveal d2">atlas: from Start9 to a self-run <em>home media server</em>.</h1>
+    <p class="lede reveal d3">I wiped StartOS off a Purism Librem Mini running PureBoot firmware and rebuilt it as a headless Ubuntu Server 24.04 box. It runs Jellyfin, Immich and Nextcloud, with a Cryptomator vault for sensitive files. It is reachable only over a tailnet, and nightly backups go offsite to storage with immutable retention.</p>
+  </div>
+
+  <section class="section first">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">01</span>Why leave Start9</h2>
+      <div>
+        <p class="prose">I wanted a standard Linux host I fully control. That meant plain Docker Compose stacks with pinned versions, my own backup pipeline, my own alerting, and no vendor layer between me and the OS.</p>
+        <p class="prose">It was also a chance to practice the habits I use on larger systems: least exposure, tested recovery, and alerts that cannot fail silently.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">02</span>Architecture</h2>
+      <figure class="figure">
+        <svg viewBox="0 0 420 400" role="img" aria-labelledby="arch-title arch-desc">
+          <title id="arch-title">Access architecture</title>
+          <desc id="arch-desc">An iPhone, a MacBook and a Windows PC connect through Tailscale to atlas. On atlas, Tailscale serve publishes Jellyfin, Immich and Nextcloud, which store data on LUKS encrypted storage.</desc>
+          <defs>
+            <marker id="arch-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+
+          <rect class="dg-box" x="10" y="10" width="120" height="44"/>
+          <text class="dg-t" x="70" y="37">iPhone</text>
+          <rect class="dg-box" x="150" y="10" width="120" height="44"/>
+          <text class="dg-t" x="210" y="37">MacBook</text>
+          <rect class="dg-box" x="290" y="10" width="120" height="44"/>
+          <text class="dg-t" x="350" y="37">Windows PC</text>
+
+          <path class="dg-line" d="M70 54 V96" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M210 54 V96" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M350 54 V96" marker-end="url(#arch-head)"/>
+
+          <rect class="dg-gold" x="10" y="100" width="400" height="48"/>
+          <text class="dg-t" x="210" y="122">Tailscale</text>
+          <text class="dg-s" x="210" y="139">WireGuard mesh, tailnet only</text>
+
+          <path class="dg-line" d="M210 148 V176" marker-end="url(#arch-head)"/>
+
+          <rect class="dg-group" x="10" y="180" width="400" height="212"/>
+          <text class="dg-l" x="22" y="198">atlas, Ubuntu Server 24.04</text>
+
+          <rect class="dg-box" x="30" y="210" width="360" height="40"/>
+          <text class="dg-t" x="210" y="227">Tailscale serve</text>
+          <text class="dg-s" x="210" y="242">HTTPS, apps bound to localhost</text>
+
+          <path class="dg-line" d="M90 250 V270" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M210 250 V270" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M330 250 V270" marker-end="url(#arch-head)"/>
+
+          <rect class="dg-box" x="30" y="274" width="112" height="52"/>
+          <text class="dg-t" x="86" y="296">Jellyfin</text>
+          <text class="dg-s" x="86" y="313">Quick Sync</text>
+          <rect class="dg-box" x="154" y="274" width="112" height="52"/>
+          <text class="dg-t" x="210" y="296">Immich</text>
+          <text class="dg-s" x="210" y="313">photos</text>
+          <rect class="dg-box" x="278" y="274" width="112" height="52"/>
+          <text class="dg-t" x="334" y="296">Nextcloud</text>
+          <text class="dg-s" x="334" y="313">files, vault</text>
+
+          <path class="dg-line" d="M86 326 V340" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M210 326 V340" marker-end="url(#arch-head)"/>
+          <path class="dg-line" d="M334 326 V340" marker-end="url(#arch-head)"/>
+          <rect class="dg-box" x="30" y="344" width="360" height="38"/>
+          <text class="dg-t" x="210" y="361">LUKS2 + LVM storage</text>
+          <text class="dg-s" x="210" y="375">encrypted at rest</text>
+        </svg>
+        <figcaption>Every device reaches atlas through Tailscale. Nothing is forwarded from the internet, and each app is published only through Tailscale serve.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">03</span>Backups and alerting</h2>
+      <figure class="figure">
+        <svg viewBox="0 0 420 480" role="img" aria-labelledby="bk-title bk-desc">
+          <title id="bk-title">Backups and alerting</title>
+          <desc id="bk-desc">Nightly database dumps feed a restic backup to Backblaze B2 with Object Lock. Failed units and disk alerts on atlas post to Discord. A heartbeat and backup pings go to healthchecks.io, which alerts if the pings stop.</desc>
+          <defs>
+            <marker id="bk-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="dg-arrow" d="M0 0 L10 5 L0 10 z"/></marker>
+          </defs>
+
+          <text class="dg-l" x="12" y="22">Nightly backup</text>
+          <rect class="dg-box" x="60" y="34" width="300" height="44"/>
+          <text class="dg-t" x="210" y="54">02:30 Postgres dumps</text>
+          <text class="dg-s" x="210" y="69">Immich, then Nextcloud</text>
+
+          <path class="dg-line" d="M210 78 V100" marker-end="url(#bk-head)"/>
+          <rect class="dg-box" x="60" y="104" width="300" height="44"/>
+          <text class="dg-t" x="210" y="124">03:00 restic backup</text>
+          <text class="dg-s" x="210" y="139">photos, files, dumps, configs</text>
+
+          <path class="dg-line" d="M210 148 V170" marker-end="url(#bk-head)"/>
+          <rect class="dg-gold" x="60" y="174" width="300" height="52"/>
+          <text class="dg-t" x="210" y="196">Backblaze B2</text>
+          <text class="dg-s" x="210" y="213">Object Lock, 30 day immutability</text>
+
+          <text class="dg-l" x="12" y="262">Alerting</text>
+
+          <rect class="dg-box" x="10" y="274" width="190" height="52"/>
+          <text class="dg-t" x="105" y="296">Failed unit or</text>
+          <text class="dg-t" x="105" y="313">disk over 85%</text>
+          <path class="dg-line" d="M105 326 V348" marker-end="url(#bk-head)"/>
+          <rect class="dg-box" x="10" y="352" width="190" height="52"/>
+          <text class="dg-t" x="105" y="374">Discord webhook</text>
+          <text class="dg-s" x="105" y="391">with recent log lines</text>
+
+          <rect class="dg-box" x="220" y="274" width="190" height="52"/>
+          <text class="dg-t" x="315" y="296">Heartbeat + backup</text>
+          <text class="dg-t" x="315" y="313">pings</text>
+          <path class="dg-line" d="M315 326 V348" marker-end="url(#bk-head)"/>
+          <rect class="dg-gold" x="220" y="352" width="190" height="52"/>
+          <text class="dg-t" x="315" y="374">healthchecks.io</text>
+          <text class="dg-s" x="315" y="391">dead man's switch</text>
+          <path class="dg-line" d="M315 404 V426" marker-end="url(#bk-head)"/>
+          <rect class="dg-box" x="220" y="430" width="190" height="40"/>
+          <text class="dg-t" x="315" y="446">Alert if pings stop</text>
+          <text class="dg-s" x="315" y="461">even if atlas is off</text>
+
+          <text class="dg-s" x="105" y="440">sent from atlas itself</text>
+        </svg>
+        <figcaption>Failure alerts come from atlas itself, so they cannot report a dead host. The healthchecks.io checks cover that case, because a missing ping triggers the alert from outside.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">04</span>Tech stack</h2>
+      <dl class="stack">
+        <div>
+          <dt>Hardware</dt>
+          <dd>Purism Librem Mini · PureBoot (coreboot) · NVMe</dd>
+        </div>
+        <div>
+          <dt>OS</dt>
+          <dd>Ubuntu Server 24.04 LTS · LUKS2 · LVM</dd>
+        </div>
+        <div>
+          <dt>Containers</dt>
+          <dd>Docker Engine · Compose v2 · pinned image versions</dd>
+        </div>
+        <div>
+          <dt>Apps</dt>
+          <dd>Jellyfin · Immich · Nextcloud · Cryptomator</dd>
+        </div>
+        <div>
+          <dt>Access</dt>
+          <dd>Tailscale · Tailscale serve · ufw</dd>
+        </div>
+        <div>
+          <dt>Backups</dt>
+          <dd>restic · Backblaze B2 with Object Lock</dd>
+        </div>
+        <div>
+          <dt>Monitoring</dt>
+          <dd>systemd timers · Discord webhooks · healthchecks.io</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">05</span>Security design</h2>
+      <ul class="list">
+        <li>Nothing is exposed to the internet and there is no port forwarding.</li>
+        <li>Apps bind to localhost only and are published solely through Tailscale serve.</li>
+        <li>Docker-published ports bypass ufw by default, so a DOCKER-USER iptables guard drops anything not from the LAN, the tailnet or Docker bridges.</li>
+        <li>LUKS protects data at rest, and Cryptomator gives zero-knowledge storage for sensitive files.</li>
+        <li>Secrets live in root-only env files and never in the repo. Only example files are tracked.</li>
+        <li>Unattended security upgrades are on with auto-reboot off, since a reboot needs the disk passphrase typed at the console.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">06</span>Lessons learned</h2>
+      <ol class="work">
+        <li>
+          <h3>Docker bypasses ufw</h3>
+          <p>A container port could be reachable even though ufw denied incoming traffic, because Docker writes its own iptables rules. I bound containers to localhost and added a DOCKER-USER guard that allows only trusted networks.</p>
+        </li>
+        <li>
+          <h3>Invisible unlock prompt at boot</h3>
+          <p>The screen stayed blank at the disk passphrase prompt. The graphics driver was missing from the initramfs, so video only came up after unlock. I added it and rebuilt, keeping a backup initrd and fallback boot entry until the new one was verified.</p>
+        </li>
+        <li>
+          <h3>Dumps before file backups</h3>
+          <p>A restic snapshot of live Postgres data directories is not guaranteed to be consistent. Dumps now run first into a backups directory, and the restic run picks them up.</p>
+        </li>
+        <li>
+          <h3>Verify the reboot</h3>
+          <p>A host that works until its first reboot is not reliable. I did a cold boot and checked that every container, the serve config and every timer came back unattended.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="section-title"><span class="section-index">07</span>Source</h2>
+      <div class="links">
+        <a href="https://github.com/Cdub-63/atlas-homelab" class="arrow-link external" target="_blank" rel="noopener noreferrer">atlas-homelab on GitHub</a>
+        <a href="/engineering.html" class="arrow-link">Back to engineering</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>&copy; 2026 Christian D Wallace</span>
+</footer>
+
+</body>
+</html>
