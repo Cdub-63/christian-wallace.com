@@ -87,6 +87,8 @@
 
     .work p { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
 
+    .work .arrow-link { margin-top: 1.25rem; }
+
     .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
 
     .stack div {
@@ -200,6 +202,13 @@
           <div>
             <h3>Observability, CI/CD &amp; IAM</h3>
             <p>Own observability and CI/CD strategy, spanning Datadog/Observe dashboards, GitHub/Gerrit for version control, and Jenkins/GitHub Actions pipelines that give every team a paved-road way to ship and debug safely. Architected network/IAM for new AWS LZA accounts end-to-end, replacing one-off account requests with a group-based access model every team onboards through.</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>atlas: a Self-run Home Media Server</h3>
+            <p>Wiped StartOS off a Librem Mini and rebuilt it as a headless Ubuntu server running Jellyfin, Immich and Nextcloud. Tailnet-only access, LUKS at rest, immutable offsite backups, and alerting that still fires when the box itself goes dark.</p>
+            <a href="/atlas.html" class="arrow-link">Read the write-up</a>
           </div>
         </li>
       </ol>
