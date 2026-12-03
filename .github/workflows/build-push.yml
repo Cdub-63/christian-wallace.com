@@ -35,10 +35,12 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
+          # Own-domain links are checked against local files so new pages pass before deploy
           # LinkedIn and Instagram block CI runners
           args: >-
             --no-progress
             --root-dir ${{ github.workspace }}/site
+            --remap 'https://christian-wallace\.com/?(.*) file://${{ github.workspace }}/site/$1'
             --exclude linkedin.com
             --exclude instagram.com
             'site/*.html'
