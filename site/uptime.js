@@ -1,5 +1,4 @@
-// Set from `terraform output status_page_url_key` once the status page exists.
-const STATUS_PAGE_KEY = "";
+const STATUS_PAGE_KEY = "txPiidBnxe";
 const MONITOR_ID = 803335422;
 
 const el = document.getElementById("live-stats");
