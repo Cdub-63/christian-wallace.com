@@ -172,3 +172,15 @@ resource "uptimerobot_monitor" "site" {
     }
   ]
 }
+
+# Public status page; the site footer reads uptime and response time from its JSON. url_key is assigned by UptimeRobot.
+resource "uptimerobot_psp" "status" {
+  name        = "christian-wallace.com"
+  monitor_ids = [tonumber(uptimerobot_monitor.site.id)]
+
+  custom_settings = {
+    features = {
+      enable_details_page = true
+    }
+  }
+}

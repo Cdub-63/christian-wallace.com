@@ -255,6 +255,7 @@ a.card:hover { border-color: var(--line-strong); box-shadow: 0 6px 20px -12px rg
 }
 
 .build-dot {
+  flex: none;
   width: 8px;
   height: 8px;
   border-radius: 50%;
