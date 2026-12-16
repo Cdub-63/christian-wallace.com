@@ -23,26 +23,63 @@
   <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .gallery {
+    .comp {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.25rem;
       align-items: start;
     }
 
-    .gallery figure { overflow: hidden; background: var(--surface); }
+    .comp figure { overflow: hidden; background: var(--surface); }
 
-    .gallery img {
+    .comp img {
       width: 100%;
-      aspect-ratio: 841 / 1280;
       object-fit: cover;
       transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
       filter: saturate(0.92);
     }
 
-    .gallery figure:hover img { transform: scale(1.03); filter: saturate(1); }
+    .comp figure:hover img { transform: scale(1.03); filter: saturate(1); }
 
-    .gallery figure:nth-child(2) { margin-top: 4rem; }
+    .comp-lead { grid-row: span 2; }
+    .comp-lead img { aspect-ratio: 841 / 1080; }
+    .comp-side img { aspect-ratio: 359 / 553; }
+
+    .comp-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .comp-row img { aspect-ratio: 359 / 545; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 1.5rem 2rem;
+      align-content: start;
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--line-strong);
+      border-bottom: 1px solid var(--line-strong);
+    }
+
+    .stats dt {
+      font-size: 0.75rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+
+    .stats dd {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      line-height: 1.1;
+      font-variant-numeric: lining-nums;
+    }
+
+    .comp-cta { grid-column: 1 / -1; }
 
     .contact-list { list-style: none; border-top: 1px solid var(--line-strong); }
 
@@ -74,8 +111,9 @@
     .contact-list a:hover .contact-handle { color: var(--gold-bright); }
 
     @media (max-width: 560px) {
-      .gallery { grid-template-columns: 1fr; gap: 1.25rem; }
-      .gallery figure:nth-child(2) { margin-top: 0; }
+      .comp { grid-template-columns: 1fr; }
+      .comp-lead { grid-row: auto; }
+      .stats { grid-template-columns: repeat(2, auto); }
       .contact-label { font-size: 1.6rem; }
     }
   </style>
@@ -84,7 +122,7 @@
 
 <header class="site-header reveal">
   <a href="/" class="monogram" aria-label="Home">C<span>&middot;</span>W</a>
-  <nav class="site-nav">
+  <nav class="site-nav" aria-label="Primary">
     <a href="/engineering.html">Engineering</a>
     <a href="/human.html" aria-current="page">Human</a>
     <a href="/resume.html">Resume</a>
@@ -122,9 +160,22 @@
   <section class="section">
     <div class="section-head">
       <h2 class="section-title"><span class="section-index">02</span>Modeling</h2>
-      <div class="gallery">
-        <figure><img src="/images/model-compcard-1.jpg" alt="Comp card photo 1" width="841" height="1280" loading="lazy"></figure>
-        <figure><img src="/images/model-compcard-2.jpg" alt="Comp card photo 2" width="841" height="1280" loading="lazy"></figure>
+      <div class="comp">
+        <figure class="comp-lead"><img src="/images/model-portrait.jpg" alt="Christian in a black overcoat and turtleneck, seated at a bar and looking off to the side" width="841" height="1080" loading="lazy"></figure>
+        <figure class="comp-side"><img src="/images/model-street.jpg" alt="Christian in a white tank top and olive trousers, standing beside yellow and green bar stools" width="359" height="553" loading="lazy"></figure>
+        <dl class="stats">
+          <div><dt>Height</dt><dd>6&#8242;4&#8243;</dd></div>
+          <div><dt>Waist</dt><dd>33</dd></div>
+          <div><dt>Inseam</dt><dd>34</dd></div>
+          <div><dt>Shoe</dt><dd>13</dd></div>
+          <div><dt>Hair</dt><dd>Black</dd></div>
+          <div><dt>Eyes</dt><dd>Brown</dd></div>
+        </dl>
+        <div class="comp-row">
+          <figure><img src="/images/model-gym.jpg" alt="Christian pressing two dumbbells overhead in a gym" width="359" height="553" loading="lazy"></figure>
+          <figure><img src="/images/model-boat.jpg" alt="Christian in a white linen shirt and sunglasses, sitting on the deck of a boat beside a rocky coast" width="359" height="536" loading="lazy"></figure>
+        </div>
+        <p class="comp-cta"><a href="mailto:christian.wallace63@gmail.com" class="arrow-link">Booking inquiries</a></p>
       </div>
     </div>
   </section>
@@ -133,6 +184,12 @@
 
 <footer class="site-footer">
   <span>&copy; 2026 Christian D Wallace</span>
+  <nav class="footer-links" aria-label="Contact">
+    <a href="mailto:christian.wallace63@gmail.com">Email</a>
+    <a href="https://linkedin.com/in/christian-w-782902124" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <a href="https://github.com/Cdub-63" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="/resume.html">Resume</a>
+  </nav>
 </footer>
 
 </body>

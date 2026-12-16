@@ -30,7 +30,7 @@
   --line-strong: rgba(236, 224, 202, 0.2);
   --ink: #efe8dc;
   --muted: #a8a094;
-  --faint: #6f685e;
+  --faint: #8a8276;
   --gold: #c9a96e;
   --gold-bright: #e2c58f;
   --serif: "Cormorant", "Cormorant Garamond", Garamond, "Times New Roman", serif;
@@ -69,7 +69,7 @@ a:focus-visible, button:focus-visible {
 img { display: block; max-width: 100%; height: auto; }
 
 .eyebrow {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.28em;
   text-transform: uppercase;
@@ -114,7 +114,7 @@ img { display: block; max-width: 100%; height: auto; }
 .site-nav { display: flex; gap: 2rem; }
 
 .site-nav a {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--muted);
@@ -139,6 +139,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 
 .site-footer a { color: var(--muted); transition: color 0.3s var(--ease); }
+.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
 .site-footer a:hover { color: var(--gold-bright); }
 
 /* Page shell */
@@ -183,7 +184,7 @@ img { display: block; max-width: 100%; height: auto; }
 .section-index {
   display: block;
   font-family: var(--sans);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.28em;
   color: var(--gold);
   margin-bottom: 0.6rem;
@@ -239,7 +240,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media (max-width: 760px) {
   .site-header { padding: 1.25rem 1rem; }
   .site-nav { gap: 1rem; }
-  .site-nav a { font-size: 0.66rem; letter-spacing: 0.14em; }
+  .site-nav a { font-size: 0.72rem; letter-spacing: 0.12em; }
   .page { padding: 1.5rem 1rem 4rem; }
   .page-hero { padding: 2rem 0 3rem; }
   .section { padding: 3rem 0; }
