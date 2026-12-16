@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Human — Christian D Wallace</title>
   <meta name="description" content="Fitness, lifestyle, fashion and modeling: the rest of Christian D Wallace, beyond the terminal.">
-  <meta name="theme-color" content="#0b0a09">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://christian-wallace.com/human.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Christian D Wallace">
@@ -23,90 +23,131 @@
   <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .gallery {
+    .comp {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1rem;
       align-items: start;
     }
 
-    .gallery figure { overflow: hidden; background: var(--surface); }
+    .comp figure { overflow: hidden; border-radius: var(--r-card); background: var(--subtle); }
+    .comp img { width: 100%; object-fit: cover; }
 
-    .gallery img {
-      width: 100%;
-      aspect-ratio: 841 / 1280;
-      object-fit: cover;
-      transition: transform 1.2s var(--ease), filter 1.2s var(--ease);
-      filter: saturate(0.92);
+    .comp-lead { grid-row: span 2; }
+    .comp-lead img { aspect-ratio: 841 / 1080; }
+    .comp-side img { aspect-ratio: 359 / 553; }
+
+    .comp-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
 
-    .gallery figure:hover img { transform: scale(1.03); filter: saturate(1); }
+    .comp-row img { aspect-ratio: 359 / 545; }
 
-    .gallery figure:nth-child(2) { margin-top: 4rem; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      overflow: hidden;
+    }
 
-    .contact-list { list-style: none; border-top: 1px solid var(--line-strong); }
+    .stats div { padding: 1rem 1.25rem; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin: -1px 0 0 -1px; }
+    .stats dt { font-size: 0.85rem; color: var(--faint); }
+    .stats dd { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+
+    .comp-cta { grid-column: 1 / -1; padding-top: 0.5rem; }
+
+    .contact-list {
+      list-style: none;
+      border: 1px solid var(--line);
+      border-radius: var(--r-card);
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .contact-list li + li { border-top: 1px solid var(--line); }
 
     .contact-list a {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: baseline;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       gap: 1rem;
-      padding: 1.75rem 0;
-      border-bottom: 1px solid var(--line-strong);
-      transition: padding 0.5s var(--ease);
+      padding: 1.25rem 1.5rem;
+      transition: background 0.2s var(--ease);
     }
 
-    .contact-list a:hover { padding-left: 0.75rem; }
+    .contact-list a:hover { background: var(--subtle); }
+    .contact-label { font-weight: 600; }
+    .contact-handle { font-family: var(--mono); font-size: 0.875rem; color: var(--muted); overflow-wrap: anywhere; text-align: right; }
 
-    .contact-label {
-      font-family: var(--serif);
-      font-size: 2rem;
-      line-height: 1.1;
-    }
-
-    .contact-handle {
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
-      color: var(--muted);
-      transition: color 0.4s var(--ease);
-    }
-
-    .contact-list a:hover .contact-handle { color: var(--gold-bright); }
-
-    @media (max-width: 560px) {
-      .gallery { grid-template-columns: 1fr; gap: 1.25rem; }
-      .gallery figure:nth-child(2) { margin-top: 0; }
-      .contact-label { font-size: 1.6rem; }
+    @media (max-width: 640px) {
+      .comp { grid-template-columns: 1fr; }
+      .comp-lead { grid-row: auto; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .contact-list a { flex-direction: column; align-items: start; gap: 0.25rem; }
+      .contact-handle { text-align: left; }
     }
   </style>
 </head>
 <body>
 
-<header class="site-header reveal">
-  <a href="/" class="monogram" aria-label="Home">C<span>&middot;</span>W</a>
-  <nav class="site-nav">
-    <a href="/engineering.html">Engineering</a>
-    <a href="/human.html" aria-current="page">Human</a>
-    <a href="/resume.html">Resume</a>
-  </nav>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Christian D Wallace, home"><span class="brand-full">Christian D Wallace</span><span class="brand-short">CDW</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/engineering.html">Engineering</a>
+      <a href="/human.html" aria-current="page">Human</a>
+      <a href="/resume.html">Resume</a>
+    </nav>
+  </div>
 </header>
 
-<main class="page">
-
-  <div class="page-hero">
-    <p class="eyebrow reveal d1">Beyond the terminal</p>
-    <h1 class="display reveal d2">The <em>Human</em></h1>
-    <p class="lede reveal d3">Outside of work, I'm into fitness, lifestyle, fashion, modeling and connecting with people. Find me here.</p>
+<main>
+  <div class="wrap page-hero">
+    <h1 class="display">The human side.</h1>
+    <p class="lede">Outside of work, I'm into fitness, lifestyle, fashion, modeling and connecting with people. I coach CrossFit, train clients and model.</p>
   </div>
 
   <section class="section">
-    <div class="section-head">
-      <h2 class="section-title"><span class="section-index">01</span>Find me</h2>
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Modeling</h2></div>
+      <div class="comp">
+        <figure class="comp-lead"><img src="/images/model-portrait.jpg" alt="Christian in a black overcoat and turtleneck, seated at a bar and looking off to the side" width="841" height="1080" loading="lazy"></figure>
+        <figure class="comp-side"><img src="/images/model-street.jpg" alt="Christian in a white tank top and olive trousers, standing beside yellow and green bar stools" width="359" height="553" loading="lazy"></figure>
+        <dl class="stats">
+          <div><dt>Height</dt><dd>6&#8242;4&#8243;</dd></div>
+          <div><dt>Waist</dt><dd>33</dd></div>
+          <div><dt>Inseam</dt><dd>34</dd></div>
+          <div><dt>Shoe</dt><dd>13</dd></div>
+          <div><dt>Hair</dt><dd>Black</dd></div>
+          <div><dt>Eyes</dt><dd>Brown</dd></div>
+        </dl>
+        <div class="comp-row">
+          <figure><img src="/images/model-gym.jpg" alt="Christian pressing two dumbbells overhead in a gym" width="359" height="553" loading="lazy"></figure>
+          <figure><img src="/images/model-boat.jpg" alt="Christian in a white linen shirt and sunglasses, sitting on the deck of a boat beside a rocky coast" width="359" height="536" loading="lazy"></figure>
+        </div>
+        <div class="comp-cta actions"><a href="mailto:christian.wallace63@gmail.com?subject=Booking%20inquiry" class="btn">Booking inquiries</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tint">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2">Find me</h2></div>
       <ul class="contact-list">
         <li>
           <a href="https://instagram.com/itscdub63" target="_blank" rel="noopener noreferrer">
             <span class="contact-label">Instagram</span>
-            <span class="contact-handle">@itscdub63 &#8599;</span>
+            <span class="contact-handle">@itscdub63</span>
+          </a>
+        </li>
+        <li>
+          <a href="mailto:christian.wallace63@gmail.com">
+            <span class="contact-label">Email</span>
+            <span class="contact-handle">christian.wallace63@gmail.com</span>
           </a>
         </li>
         <li>
@@ -118,22 +159,19 @@
       </ul>
     </div>
   </section>
-
-  <section class="section">
-    <div class="section-head">
-      <h2 class="section-title"><span class="section-index">02</span>Modeling</h2>
-      <div class="gallery">
-        <figure><img src="/images/model-compcard-1.jpg" alt="Comp card photo 1" width="841" height="1280" loading="lazy"></figure>
-        <figure><img src="/images/model-compcard-2.jpg" alt="Comp card photo 2" width="841" height="1280" loading="lazy"></figure>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
-  <span>&copy; 2026 Christian D Wallace</span>
+  <div class="wrap">
+    <span class="build"><span class="build-dot" aria-hidden="true"></span><span>Served from my k3s cluster · build <span id="build-sha">dev</span><span id="live-stats" hidden></span></span></span>
+    <nav class="footer-links" aria-label="Contact">
+      <a href="mailto:christian.wallace63@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/christian-w-782902124" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Cdub-63" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/resume.html">Resume</a>
+    </nav>
+  </div>
 </footer>
-
+<script src="/uptime.js"></script>
 </body>
 </html>

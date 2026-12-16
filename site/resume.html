@@ -42,32 +42,34 @@
     font-size: 9pt;
   }
   .screen-nav a { color: #111; text-decoration: none; letter-spacing: 0.08em; }
-  .screen-nav a:hover { color: #9a7a3e; }
+  .screen-nav a:hover { text-decoration: underline; }
   .screen-nav button {
-    font-size: 8pt;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 0.45rem 0.9rem;
-    background: #0b0a09;
-    color: #e2c58f;
-    border: none;
+    font: 500 0.875rem/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    height: 40px;
+    padding: 0 1rem;
+    background: #0a0a0a;
+    color: #fff;
+    border: 1px solid #0a0a0a;
+    border-radius: 8px;
     cursor: pointer;
   }
-  .screen-nav button:hover { background: #26221d; }
+  .screen-nav button:hover { background: #2b2b2b; }
   @media print { .screen-nav { display: none; } }
   @media screen {
-    html { background: radial-gradient(1200px 600px at 85% -10%, rgba(201, 169, 110, 0.09), transparent 60%), #0b0a09; }
+    html { background: #fafafa; }
+    html, body { font-size: 10pt; line-height: 1.4; }
+    li, .profile { line-height: 1.4; }
     body {
       background: #fff;
       margin: 3rem auto;
       padding: 0.3in 0.5in 0.4in;
-      box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.9);
-      outline: 1px solid rgba(201, 169, 110, 0.4);
-      outline-offset: 14px;
+      border: 1px solid #ebebeb;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px -24px rgba(0, 0, 0, 0.25);
     }
   }
   @media screen and (max-width: 8.5in) {
-    body { margin: 0; padding: 1rem; outline: 0; }
+    body { margin: 0; padding: 1rem; border: 0; border-radius: 0; box-shadow: none; }
   }
 
   h1 {

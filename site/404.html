@@ -5,29 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Not Found — Christian D Wallace</title>
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0b0a09">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/site.css">
   <style>
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem 1rem;
-      text-align: center;
-    }
-
-    .display { font-size: clamp(6rem, 20vw, 11rem); color: var(--gold-bright); }
-
-    p { color: var(--muted); margin: 1rem 0 2.5rem; }
+    .nf { display: grid; place-content: center; justify-items: start; gap: 1.25rem; min-height: 70vh; }
+    .nf .code { font-family: var(--mono); font-size: 0.9rem; color: var(--faint); }
   </style>
 </head>
 <body>
-  <main>
-    <h1 class="display reveal">404</h1>
-    <p class="reveal d1">That page doesn't exist.</p>
-    <a href="/" class="arrow-link reveal d2">Home</a>
+  <main class="wrap nf">
+    <p class="code">404</p>
+    <h1 class="display">That page doesn't exist.</h1>
+    <div class="actions">
+      <a href="/" class="btn">Go home</a>
+      <a href="/engineering.html" class="btn secondary">Engineering</a>
+    </div>
   </main>
 </body>
 </html>
