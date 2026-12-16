@@ -173,7 +173,12 @@ resource "uptimerobot_monitor" "site" {
   ]
 }
 
-# Public status page; the site footer reads uptime and response time from its JSON. url_key is assigned by UptimeRobot.
+import {
+  to = uptimerobot_psp.status
+  id = "1201306"
+}
+
+# Public status page; the site footer reads uptime and response time from its JSON. Imported: the free plan allows one page.
 resource "uptimerobot_psp" "status" {
   name        = "christian-wallace.com"
   monitor_ids = [tonumber(uptimerobot_monitor.site.id)]
