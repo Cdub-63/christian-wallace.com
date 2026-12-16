@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>atlas: a self-run home media server | Christian D Wallace</title>
   <meta name="description" content="Wiping StartOS off a Librem Mini and rebuilding it as atlas, a tailnet-only Ubuntu home media server running Jellyfin, Immich and Nextcloud with immutable offsite backups and alerts that cannot fail silently.">
-  <meta name="theme-color" content="#0b0a09">
+  <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="https://christian-wallace.com/atlas.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/site.css">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Christian D Wallace">
@@ -23,122 +23,83 @@
   <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .section.first { border-top: 0; }
-
-    .page-hero .display { font-size: clamp(2.5rem, 6.5vw, 4.75rem); line-height: 1; margin: 0.5rem 0 0.5rem; }
-
-    .eyebrow a { border-bottom: 1px solid var(--line-strong); transition: color 0.3s var(--ease); }
-    .eyebrow a:hover { color: var(--gold-bright); }
-
-    .prose { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
-    .prose + .prose { margin-top: 1rem; }
-
-    .figure { margin: 0; }
+    .doc .section { padding: 3.5rem 0; }
+    .doc .section-head { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: start; margin: 0; }
+    .doc .section-head .h2 { font-size: 1.35rem; letter-spacing: -0.015em; }
 
     .figure svg {
       display: block;
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       height: auto;
-      background: var(--surface);
+      background: var(--subtle);
       border: 1px solid var(--line);
-      padding: 0.5rem;
+      border-radius: var(--r-card);
+      padding: 0.75rem;
     }
 
-    .figure figcaption { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); max-width: 44rem; }
+    .figure figcaption { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); max-width: 42rem; }
 
-    .dg-box { fill: var(--surface-2); stroke: rgba(236, 224, 202, 0.2); stroke-width: 1; }
-    .dg-gold { fill: var(--surface-2); stroke: #c9a96e; stroke-width: 1.25; }
-    .dg-group { fill: none; stroke: rgba(236, 224, 202, 0.2); stroke-width: 1; stroke-dasharray: 4 4; }
-    .dg-line { fill: none; stroke: #a8a094; stroke-width: 1.25; }
-    .dg-arrow { fill: #a8a094; }
-    .dg-t { fill: #efe8dc; font-family: var(--sans); font-size: 13px; text-anchor: middle; }
-    .dg-s { fill: #a8a094; font-family: var(--sans); font-size: 11px; text-anchor: middle; }
-    .dg-l { fill: #c9a96e; font-family: var(--sans); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+    .dg-box { fill: #ffffff; stroke: #d4d4d4; stroke-width: 1; }
+    .dg-gold { fill: #ffffff; stroke: #0a0a0a; stroke-width: 1.5; }
+    .dg-group { fill: none; stroke: #d4d4d4; stroke-width: 1; stroke-dasharray: 4 4; }
+    .dg-line { fill: none; stroke: #6b6b6b; stroke-width: 1.25; }
+    .dg-arrow { fill: #6b6b6b; }
+    .dg-t { fill: #0a0a0a; font-family: var(--sans); font-size: 13px; font-weight: 500; text-anchor: middle; }
+    .dg-s { fill: #4d4d4d; font-family: var(--sans); font-size: 11px; text-anchor: middle; }
+    .dg-l { fill: #4d4d4d; font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
 
-    .list { list-style: none; max-width: 44rem; }
-
-    .list li {
-      position: relative;
-      padding: 0.9rem 0 0.9rem 1.5rem;
-      border-bottom: 1px solid var(--line);
-      font-size: 0.95rem;
-      color: var(--muted);
-    }
-
+    .list { list-style: none; max-width: 42rem; }
+    .list li { position: relative; padding: 0.75rem 0 0.75rem 1.25rem; border-bottom: 1px solid var(--line); color: var(--muted); }
     .list li:first-child { padding-top: 0; }
-    .list li:first-child::before { top: 0.65rem; }
     .list li:last-child { border-bottom: 0; }
-
-    .list li::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 1.55rem;
-      width: 0.6rem;
-      height: 1px;
-      background: var(--gold);
-    }
+    .list li::before { content: ""; position: absolute; left: 0; top: 1.4rem; width: 6px; height: 6px; border-radius: 50%; background: var(--line-strong); }
+    .list li:first-child::before { top: 0.65rem; }
 
     .work { list-style: none; }
-
-    .work li { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+    .work li { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
     .work li:first-child { padding-top: 0; }
     .work li:last-child { border-bottom: 0; }
+    .work h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .work p { color: var(--muted); max-width: 42rem; }
 
-    .work h3 {
-      font-family: var(--serif);
-      font-size: 1.5rem;
-      font-weight: 500;
-      line-height: 1.2;
-      margin-bottom: 0.5rem;
-    }
+    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2.5rem; }
+    .stack div { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .stack dt { font-weight: 600; margin-bottom: 0.25rem; }
+    .stack dd { font-size: 0.95rem; color: var(--muted); }
 
-    .work p { font-size: 0.95rem; color: var(--muted); max-width: 44rem; }
-
-    .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; }
-
-    .stack div { padding: 1.25rem 0; border-bottom: 1px solid var(--line); }
-
-    .stack dt {
-      font-size: 0.75rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 0.5rem;
-    }
-
-    .stack dd { font-size: 0.9rem; color: var(--ink); line-height: 1.7; }
-
-    .links { display: flex; flex-wrap: wrap; gap: 2.5rem; }
+    .links { display: flex; flex-wrap: wrap; gap: 1.5rem; }
 
     @media (max-width: 760px) {
+      .doc .section-head { grid-template-columns: 1fr; gap: 1.25rem; }
       .stack { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<header class="site-header reveal">
-  <a href="/" class="monogram" aria-label="Home">C<span>&middot;</span>W</a>
-  <nav class="site-nav" aria-label="Primary">
-    <a href="/engineering.html" aria-current="page">Engineering</a>
-    <a href="/human.html">Human</a>
-    <a href="/resume.html">Resume</a>
-  </nav>
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Christian D Wallace, home"><span class="brand-full">Christian D Wallace</span><span class="brand-short">CDW</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/engineering.html" aria-current="page">Engineering</a>
+      <a href="/human.html">Human</a>
+      <a href="/resume.html">Resume</a>
+    </nav>
+  </div>
 </header>
 
-<main class="page">
+<main class="wrap doc">
 
   <div class="page-hero">
-    <p class="eyebrow reveal d1"><a href="/engineering.html">Engineering</a> &middot; Homelab</p>
-    <h1 class="display reveal d2">atlas: from Start9 to a self-run <em>home media server</em>.</h1>
-    <p class="lede reveal d3">I wiped StartOS off a Purism Librem Mini running PureBoot firmware and rebuilt it as a headless Ubuntu Server 24.04 box. It runs Jellyfin, Immich and Nextcloud, with a Cryptomator vault for sensitive files. It is reachable only over a tailnet, and nightly backups go offsite to storage with immutable retention.</p>
+    <p class="crumb"><a href="/engineering.html">Engineering</a> / Homelab</p>
+    <h1 class="display">atlas: from Start9 to a self-run home media server.</h1>
+    <p class="lede">I wiped StartOS off a Purism Librem Mini running PureBoot firmware and rebuilt it as a headless Ubuntu Server 24.04 box. It runs Jellyfin, Immich and Nextcloud, with a Cryptomator vault for sensitive files. It is reachable only over a tailnet, and nightly backups go offsite to storage with immutable retention.</p>
   </div>
 
-  <section class="section first">
+  <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">01</span>Why leave Start9</h2>
+      <h2 class="h2">Why leave Start9</h2>
       <div>
         <p class="prose">I wanted a standard Linux host I fully control. That meant plain Docker Compose stacks with pinned versions, my own backup pipeline, my own alerting, and no vendor layer between me and the OS.</p>
         <p class="prose">It was also a chance to practice the habits I use on larger systems: least exposure, tested recovery, and alerts that cannot fail silently.</p>
@@ -148,7 +109,7 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">02</span>Architecture</h2>
+      <h2 class="h2">Architecture</h2>
       <figure class="figure">
         <svg viewBox="0 0 420 400" role="img" aria-labelledby="arch-title arch-desc">
           <title id="arch-title">Access architecture</title>
@@ -209,7 +170,7 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">03</span>Backups and alerting</h2>
+      <h2 class="h2">Backups and alerting</h2>
       <figure class="figure">
         <svg viewBox="0 0 420 480" role="img" aria-labelledby="bk-title bk-desc">
           <title id="bk-title">Backups and alerting</title>
@@ -264,7 +225,7 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">04</span>Tech stack</h2>
+      <h2 class="h2">Tech stack</h2>
       <dl class="stack">
         <div>
           <dt>Hardware</dt>
@@ -300,7 +261,7 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">05</span>Security design</h2>
+      <h2 class="h2">Security design</h2>
       <ul class="list">
         <li>Nothing is exposed to the internet and there is no port forwarding.</li>
         <li>Apps bind to localhost only and are published solely through Tailscale serve.</li>
@@ -314,7 +275,7 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">06</span>Lessons learned</h2>
+      <h2 class="h2">Lessons learned</h2>
       <ol class="work">
         <li>
           <h3>Docker bypasses ufw</h3>
@@ -338,10 +299,10 @@
 
   <section class="section">
     <div class="section-head">
-      <h2 class="section-title"><span class="section-index">07</span>Source</h2>
+      <h2 class="h2">Source</h2>
       <div class="links">
-        <a href="https://github.com/Cdub-63/atlas-homelab" class="arrow-link external" target="_blank" rel="noopener noreferrer">atlas-homelab on GitHub</a>
-        <a href="/engineering.html" class="arrow-link">Back to engineering</a>
+        <a href="https://github.com/Cdub-63/atlas-homelab" class="link" target="_blank" rel="noopener noreferrer">atlas-homelab on GitHub</a>
+        <a href="/engineering.html" class="link">Back to engineering</a>
       </div>
     </div>
   </section>
@@ -349,13 +310,15 @@
 </main>
 
 <footer class="site-footer">
-  <span>&copy; 2026 Christian D Wallace</span>
-  <nav class="footer-links" aria-label="Contact">
-    <a href="mailto:christian.wallace63@gmail.com">Email</a>
-    <a href="https://linkedin.com/in/christian-w-782902124" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-    <a href="https://github.com/Cdub-63" target="_blank" rel="noopener noreferrer">GitHub</a>
-    <a href="/resume.html">Resume</a>
-  </nav>
+  <div class="wrap">
+    <span class="build"><span class="build-dot" aria-hidden="true"></span>Served from my k3s cluster · build <span id="build-sha">dev</span></span>
+    <nav class="footer-links" aria-label="Contact">
+      <a href="mailto:christian.wallace63@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/christian-w-782902124" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/Cdub-63" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/resume.html">Resume</a>
+    </nav>
+  </div>
 </footer>
 
 </body>

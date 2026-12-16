@@ -61,6 +61,8 @@ jobs:
         with:
           context: .
           load: true
+          build-args: |
+            BUILD_SHA=${{ github.sha }}
           tags: |
             ghcr.io/cdub-63/christian-wallace-site:latest
             ghcr.io/cdub-63/christian-wallace-site:${{ github.sha }}

@@ -43,6 +43,7 @@ The site itself runs on infrastructure Christian built and operates: a k3s clust
 
 - Name as shown: Christian D Wallace. Monogram C·W.
 - Two sides of the site: Engineering (professional work) and Human (the rest of him).
+- Standing preference (chosen 2026-12-16): the category-standard developer portfolio, executed at the craft level of Linear, Stripe and Vercel. Distinction comes from finish and real proof, not an unusual visual world.
 
 ## Evidence on Hand
 
