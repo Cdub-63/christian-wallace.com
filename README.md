@@ -10,7 +10,7 @@ Personal portfolio and Kubernetes homelab. Resume and engineering background, de
 ```mermaid
 graph TB
     User([User / Browser])
-    CF[Cloudflare DNS<br/>christian-wallace.com]
+    CF[Cloudflare<br/>DNS + edge cache + rate limit<br/>christian-wallace.com]
     GH[GitHub<br/>Cdub-63/christian-wallace.com]
     Actions[GitHub Actions<br/>Build + Push]
     GHCR[GHCR<br/>ghcr.io/cdub-63/christian-wallace-site]
@@ -38,7 +38,7 @@ graph TB
     LE[Let's Encrypt<br/>ACME]
 
     User -->|HTTPS| CF
-    CF -->|A record → origin, proxied| Traefik
+    CF -->|cache miss only<br/>A record → origin, proxied| Traefik
     Traefik --> Site
     GH -->|push triggers| Actions
     GH -->|push to terraform/| HCP
@@ -49,10 +49,26 @@ graph TB
     Actions -->|docker push| GHCR
     GH -->|polls for changes| ArgoCD
     ArgoCD -->|reconcile manifests| Site
+    Actions -->|purge cache after deploy| CF
     GHCR -->|pull image| Site
     CertManager <-->|ACME challenge| LE
     CertManager -->|TLS cert| Traefik
 ```
+
+## Request Path and Caching
+
+Cloudflare is the front door. A visitor's request lands at the nearest Cloudflare data center, and only a cache miss travels to the origin in Falkenstein.
+
+| What | Browser keeps it | Cloudflare edge keeps it | Set by |
+| --- | --- | --- | --- |
+| Pages, CSS, PDF | Revalidates every time (`max-age=0`) | Up to 1 hour (`s-maxage=3600`) | `default.conf` |
+| Images, fonts, scripts | 7 days | 7 days | `default.conf` |
+| 404 pages | Not cached | Cloudflare default (short) | `default.conf` |
+
+- `cloudflare_ruleset.cache` (Terraform) tells Cloudflare to cache HTML too, which it doesn't by default, and to follow the origin's `Cache-Control`.
+- After each deploy, the `purge-cache` job in `.github/workflows/build-push.yml` waits for the new build to be live, then empties Cloudflare's cache, so a merge shows up at once. It needs the `CLOUDFLARE_PURGE_TOKEN` secret and `CLOUDFLARE_ZONE_ID` variable; without them pages refresh within the hour.
+- Changed images get new file names instead of being overwritten, because browsers keep images for 7 days.
+- Check a page's cache state with `curl -sI https://christian-wallace.com/ | grep -i cf-cache-status`: `HIT` means it came from the edge, `MISS` or `EXPIRED` means it went to the origin.
 
 ## Repository Layout
 

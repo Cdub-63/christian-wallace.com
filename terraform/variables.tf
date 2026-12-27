@@ -4,7 +4,7 @@ variable "hcloud_token" {
 }
 
 variable "cloudflare_token" {
-  description = "Cloudflare API token (Zone:DNS:Edit)"
+  description = "Cloudflare API token. Zone permissions: DNS Edit, Zone Settings Edit, Zone WAF Edit, Cache Rules Edit"
   sensitive   = true
 }
 
