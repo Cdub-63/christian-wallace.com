@@ -83,7 +83,7 @@ christian-wallace.com/
 
 | Layer | Tool | Purpose |
 |---|---|---|
-| **DNS** | Cloudflare | Domain management, proxying |
+| **DNS and CDN** | Cloudflare | Domain management, proxying, edge caching of pages (purged by CI after each deploy) |
 | **Infrastructure** | Terraform + Hetzner | Server, firewall, SSH key, DNS records, and uptime monitor as code |
 | **Infra GitOps** | HCP Terraform (VCS-driven) | Remote state with locking and history; a push touching `terraform/` plans and auto-applies, the Terraform equivalent of ArgoCD |
 | **Kubernetes** | k3s | Lightweight single-node cluster |
