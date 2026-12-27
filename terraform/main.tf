@@ -88,6 +88,37 @@ resource "cloudflare_ruleset" "rate_limit" {
   }
 }
 
+# Cloudflare does not cache HTML by default, so every page view went to the server in Germany.
+# This lets the edge cache everything on the site, for as long as the origin's Cache-Control
+# allows (s-maxage=3600 for pages in default.conf; error pages and no-cache responses stay uncached).
+# CI purges the cache after each deploy (purge-cache job in .github/workflows/build-push.yml).
+resource "cloudflare_ruleset" "cache" {
+  zone_id     = var.cloudflare_zone_id
+  name        = "Cache pages at the edge"
+  description = "Caches HTML too, following the origin's Cache-Control"
+  kind        = "zone"
+  phase       = "http_request_cache_settings"
+
+  rules {
+    action      = "set_cache_settings"
+    expression  = "(http.host in {\"christian-wallace.com\" \"www.christian-wallace.com\"})"
+    description = "Cache the site, respecting origin headers"
+    enabled     = true
+
+    action_parameters {
+      cache = true
+
+      edge_ttl {
+        mode = "respect_origin"
+      }
+
+      browser_ttl {
+        mode = "respect_origin"
+      }
+    }
+  }
+}
+
 resource "hcloud_ssh_key" "default" {
   name       = "christian-mac"
   public_key = file("${path.module}/ssh_key.pub")

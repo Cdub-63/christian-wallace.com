@@ -17,10 +17,10 @@
   <meta property="og:title" content="Human — Christian D Wallace">
   <meta property="og:description" content="Fitness, lifestyle, fashion and modeling: the rest of Christian D Wallace, beyond the terminal.">
   <meta property="og:url" content="https://christian-wallace.com/human.html">
-  <meta property="og:image" content="https://christian-wallace.com/images/og.jpg">
+  <meta property="og:image" content="https://christian-wallace.com/images/og-human.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Christian D Wallace, Senior Site Reliability Engineer">
+  <meta property="og:image:alt" content="Christian D Wallace smiling with his chin on his fist, the cover photo of his modeling comp card">
   <meta name="twitter:card" content="summary_large_image">
   <style>
     .comp {
@@ -34,8 +34,11 @@
     .comp figure { overflow: hidden; border-radius: var(--r-card); background: var(--subtle); border: 1px solid var(--line); }
     .comp img { width: 100%; object-fit: cover; }
 
-    .comp-lead { grid-row: span 2; }
-    .comp-lead img { aspect-ratio: 1000 / 1394; }
+    /* The lead photo spans the side photo and the stats. It is taken out of the flow so the right
+       column alone sets the height, then fills that height (cropping a little at the edges)
+       instead of stopping short of the stats. */
+    .comp-lead { grid-row: span 2; align-self: stretch; position: relative; min-height: 20rem; }
+    .comp-lead img { position: absolute; inset: 0; height: 100%; object-position: 60% center; }
     .comp-side img { aspect-ratio: 726 / 954; }
 
     .comp-row {
@@ -88,7 +91,8 @@
 
     @media (max-width: 640px) {
       .comp { grid-template-columns: 1fr; }
-      .comp-lead { grid-row: auto; }
+      .comp-lead { grid-row: auto; position: static; min-height: 0; }
+      .comp-lead img { position: static; height: auto; aspect-ratio: 1000 / 1394; }
       .stats { grid-template-columns: repeat(2, 1fr); }
       .comp-row { gap: 0.5rem; }
       .contact-list a { flex-direction: column; align-items: start; gap: 0.25rem; }

@@ -98,3 +98,50 @@ jobs:
           git commit -m "ci: deploy site image ${{ github.sha }}"
           git pull --rebase origin main
           git push
+
+  # Cloudflare keeps a copy of each page for up to an hour (s-maxage in default.conf).
+  # After a deploy, wait until the cluster serves the new build, then empty Cloudflare's cache
+  # so visitors get it right away. Skips with a notice until the token is added.
+  purge-cache:
+    needs: build-push
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 20
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_PURGE_TOKEN }}
+      ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
+
+    steps:
+      - name: Wait for the new build to be live
+        if: env.CF_TOKEN != '' && env.ZONE_ID != ''
+        env:
+          SHA: ${{ github.sha }}
+        run: |
+          short="${SHA:0:7}"
+          # The query string makes Cloudflare skip its cache and ask the cluster directly
+          for i in $(seq 1 90); do
+            body="$(curl -fsS "https://christian-wallace.com/?deploy=${short}" || true)"
+            if grep -q "id=\"build-sha\">${short}<" <<<"$body"; then
+              echo "Build ${short} is live"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning::Build ${short} not seen after 15 minutes; purging anyway"
+
+      - name: Purge Cloudflare cache
+        run: |
+          if [ -z "$CF_TOKEN" ] || [ -z "$ZONE_ID" ]; then
+            echo "::notice::CLOUDFLARE_PURGE_TOKEN or CLOUDFLARE_ZONE_ID not set; skipping purge (pages refresh within an hour)"
+            exit 0
+          fi
+          resp="$(curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CF_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}')"
+          if ! grep -q '"success":true' <<<"$resp"; then
+            echo "::error::Cloudflare purge failed: $resp"
+            exit 1
+          fi
+          echo "Cloudflare cache purged"
