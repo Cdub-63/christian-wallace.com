@@ -1,11 +1,14 @@
 # christian-wallace.com
 
-Personal portfolio and Kubernetes homelab. Resume and engineering background, deployed via GitOps on a self-managed k3s cluster.
+My resume and portfolio site, running on a k3s cluster I run on a Hetzner server. Every change ships through Git: a PR, a merge, then CI and ArgoCD do the rest.
 
-- [How each tool earns its place](docs/why-each-tool.md): what the stack would look like without each piece
-- [Challenges & lessons learned](docs/lessons-learned.md): real issues hit during the build and how they were fixed
+- [Why each tool is here](docs/why-each-tool.md)
+- [Lessons learned](docs/lessons-learned.md)
+- [Change write-ups](docs/changes/)
 
-## Infrastructure Diagram
+## How it fits together
+
+Cloudflare sits in front, k3s on Hetzner runs the site, and Git drives both.
 
 ```mermaid
 graph TB
@@ -55,27 +58,30 @@ graph TB
     CertManager -->|TLS cert| Traefik
 ```
 
-## Request Path and Caching
+- **Site changes:** GitHub Actions builds the image, pushes it to GHCR and commits the new tag; ArgoCD rolls it out.
+- **Infra changes:** a PR touching `terraform/` gets a plan from HCP Terraform; merging applies it.
 
-Cloudflare is the front door. A visitor's request lands at the nearest Cloudflare data center, and only a cache miss travels to the origin in Falkenstein.
+## Caching
 
-| What | Browser keeps it | Cloudflare edge keeps it | Set by |
+Cloudflare keeps pages for up to an hour and images for 7 days, so most visits never reach Germany.
+
+| What | Browser | Cloudflare edge | Set in |
 | --- | --- | --- | --- |
-| Pages, CSS, PDF | Revalidates every time (`max-age=0`) | Up to 1 hour (`s-maxage=3600`) | `default.conf` |
+| Pages, CSS, PDF | Rechecks every time (`max-age=0`) | 1 hour (`s-maxage=3600`) | `default.conf` |
 | Images, fonts, scripts | 7 days | 7 days | `default.conf` |
-| 404 pages | Not cached | Cloudflare default (short) | `default.conf` |
+| 404 pages | Not cached | Short default | `default.conf` |
 
-- `cloudflare_ruleset.cache` (Terraform) tells Cloudflare to cache HTML too, which it doesn't by default, and to follow the origin's `Cache-Control`.
-- After each deploy, the `purge-cache` job in `.github/workflows/build-push.yml` waits for the new build to be live, then empties Cloudflare's cache, so a merge shows up at once. It needs the `CLOUDFLARE_PURGE_TOKEN` secret and `CLOUDFLARE_ZONE_ID` variable; without them pages refresh within the hour.
-- Changed images get new file names instead of being overwritten, because browsers keep images for 7 days.
-- Check a page's cache state with `curl -sI https://christian-wallace.com/ | grep -i cf-cache-status`: `HIT` means it came from the edge, `MISS` or `EXPIRED` means it went to the origin.
+- `cloudflare_ruleset.cache` (Terraform) lets Cloudflare cache HTML and follow the origin's headers.
+- The `purge-cache` CI job empties the cache once a deploy is live. It needs secret `CLOUDFLARE_PURGE_TOKEN` and variable `CLOUDFLARE_ZONE_ID`; without them, pages refresh within the hour.
+- Changed images get new file names, since browsers keep them 7 days.
+- Check a page: `curl -sI https://christian-wallace.com/ | grep -i cf-cache-status` (`HIT` = edge, `MISS`/`EXPIRED` = origin).
 
-## Repository Layout
+## Repository layout
 
 ```
 christian-wallace.com/
 ├── Dockerfile          # nginx:alpine image with site/ baked in
-├── docs/               # Why each tool is here, lessons learned
+├── docs/               # Why each tool, lessons learned, change write-ups
 ├── terraform/          # Hetzner + Cloudflare + UptimeRobot, applied by HCP Terraform on push
 │   ├── main.tf
 │   ├── variables.tf
@@ -95,24 +101,23 @@ christian-wallace.com/
 └── .github/workflows/  # GitHub Actions: build + push to GHCR
 ```
 
-## Tech Stack
+## Tech stack
 
-| Layer | Tool | Purpose |
+| Layer | Tool | Job |
 |---|---|---|
-| **DNS and CDN** | Cloudflare | Domain management, proxying, edge caching of pages (purged by CI after each deploy) |
-| **Infrastructure** | Terraform + Hetzner | Server, firewall, SSH key, DNS records, and uptime monitor as code |
-| **Infra GitOps** | HCP Terraform (VCS-driven) | Remote state with locking and history; a push touching `terraform/` plans and auto-applies, the Terraform equivalent of ArgoCD |
-| **Kubernetes** | k3s | Lightweight single-node cluster |
-| **Ingress** | Traefik | HTTP/HTTPS routing (k3s built-in) |
-| **Package manager** | Helm | Install and upgrade cluster apps (cert-manager, ArgoCD) |
-| **TLS** | cert-manager + Let's Encrypt | Automatic certificate management |
-| **GitOps** | ArgoCD (app-of-apps) | Declarative, Git-driven deployments; a root Application watches `manifests/argocd/` so Application manifest changes deploy automatically on push |
-| **CI/CD** | GitHub Actions | Build and push image on changes to site or Dockerfile |
-| **Container image** | Docker + nginx:alpine | HTML files baked into image at build time |
-| **Container registry** | GHCR | Stores versioned Docker images alongside the repo |
-| **CNI** | Cilium (eBPF) | Pod networking, NetworkPolicy enforcement, and Service load balancing (replaces kube-proxy); replaced Flannel which silently ignores NetworkPolicy |
-| **Observability** | Prometheus + Grafana | Metrics and dashboards |
-| **Grafana storage** | Kubernetes PVC (local-path, 1Gi) | Persists Grafana's SQLite DB across pod restarts |
-| **Uptime monitoring** | UptimeRobot (Terraform-managed) | External HTTPS check every 5 minutes with email alerts, defined in `terraform/main.tf` |
-| **Alerting** | Alertmanager + Discord | Routes Prometheus alerts (including memory-near-limit and OOMKill rules) to a Discord channel |
-| **Dead man's switch** | healthchecks.io | Alertmanager pings it every minute via the always-firing `Watchdog` alert; if pings stop for ~10 minutes, it posts to Discord |
+| DNS and CDN | Cloudflare | DNS, proxy, edge cache, rate limit |
+| Infrastructure | Terraform + Hetzner | Server, firewall, DNS and uptime monitor as code |
+| Infra GitOps | HCP Terraform | Remote state; plans on PR, applies on merge |
+| Kubernetes | k3s | Single-node cluster |
+| Ingress | Traefik | Routes HTTPS by hostname |
+| Packages | Helm | Installs and upgrades cluster apps |
+| TLS | cert-manager + Let's Encrypt | Issues and renews certs |
+| GitOps | ArgoCD (app of apps) | Syncs the cluster to `manifests/` |
+| CI/CD | GitHub Actions | Checks, builds, scans and ships the image |
+| Image | nginx:alpine | Serves `site/`, baked in at build |
+| Registry | GHCR | Stores site images |
+| CNI | Cilium (eBPF) | Pod networking, NetworkPolicy, replaces kube-proxy |
+| Observability | Prometheus + Grafana | Metrics and dashboards (Grafana on a 1Gi PVC) |
+| Uptime | UptimeRobot (Terraform) | Checks the site from outside every 5 minutes |
+| Alerting | Alertmanager + Discord | Sends cluster alerts to Discord |
+| Dead man's switch | healthchecks.io | Alarms if the monitoring itself goes quiet |

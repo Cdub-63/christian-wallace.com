@@ -1,27 +1,16 @@
-# How Each Tool Earns Its Place
+# Why each tool is here
 
-Every tool here replaces something painful. This is what the stack looks like without it:
+Each tool replaces a manual chore. One line on what it saves, one on what life looks like without it.
 
-**Without Terraform:** Hetzner server, firewall, and SSH key would be manual console clicks with no record of what was done. A push to `terraform/` rebuilds all of it from scratch in about 30 seconds.
-
-**Without Cloudflare DNS-as-code:** Reprovisioning the server would mean remembering to manually update the A record with the new IP. Terraform updates it automatically on every apply.
-
-**Without cert-manager:** TLS would mean manually proving domain ownership, downloading certs, uploading them as Kubernetes Secrets, and remembering to repeat it every 90 days. One annotation (`cert-manager.io/cluster-issuer: letsencrypt-prod`) automates issuance and renewal forever.
-
-**Without Traefik:** Every service would need its own public port. Traefik routes all traffic on `:443` by hostname, so `christian-wallace.com` and `www.christian-wallace.com` share one IP.
-
-**Without Helm:** Installing cert-manager would mean downloading a ~1,000-line YAML file, applying it blind, and losing any record of what version or overrides are in place. Helm tracks both, and `helm rollback` undoes a bad upgrade in one command.
-
-**Without HCP Terraform:** State would live in a gitignored file on one laptop, with no locking and no way to apply from another machine. HCP holds the state and runs plan/apply on every push, so Git is the only way infrastructure changes.
-
-**Without ArgoCD:** Deploying would mean SSHing in or running `kubectl apply` from a laptop, with no rollback and no record of what changed. ArgoCD reconciles the cluster to Git on every push; rollback is `git revert`.
-
-**Without the HPA and PDB:** One crashed or OOMKilled nginx pod would take the site down until it restarted. The HPA keeps at least 2 replicas (up to 3 under CPU load) and the PDB allows only one to be evicted at a time, so one pod keeps serving. That protection stops at the node. Both replicas run on the same single node, so a reboot, a k3s crash, or a Hetzner host failure takes the site down no matter how many replicas there are. Draining that node also stalls: the first pod is evicted with nowhere to go, and the PDB then blocks evicting the second. Surviving node loss would take a second node with the replicas spread across both.
-
-**Without Alertmanager routing:** Alerts fire but go nowhere. Grafana was OOMKilled about 30 times in one week and nobody knew until it was spotted by hand. Now every warning and critical alert lands in Discord.
-
-**Without a dead man's switch:** If Prometheus, Alertmanager, or the node dies, alerts stop, and silence looks exactly like "everything is fine." The `Watchdog` alert always fires on purpose and is routed to healthchecks.io once a minute. When the pings stop, healthchecks.io, which runs outside the cluster, raises the alarm. Coverage is layered: UptimeRobot catches the site being down from outside, Alertmanager catches problems inside the cluster, and healthchecks.io catches the monitoring itself being broken.
-
-**Without UptimeRobot as code:** The monitor's URL, interval, and alert contacts would live only in a dashboard, and a server or domain move would mean remembering to check them by hand. In Terraform, the monitor is reviewed in PRs like any other change, and `terraform plan` flags anyone editing it in the UI.
-
-**Without Docker + GitHub Actions:** Site updates would mean cramming HTML into a 600-line ConfigMap and committing the generated file. A Dockerfile bakes HTML into an image; Actions builds and pushes it to GHCR on every push.
+- **Terraform:** server, firewall and SSH key are code. Without it, console clicks with no record.
+- **Cloudflare DNS as code:** the A record follows the server automatically. Without it, a rebuild means fixing DNS by hand.
+- **cert-manager:** one annotation (`cert-manager.io/cluster-issuer: letsencrypt-prod`) issues and renews TLS. Without it, manual certs every 90 days.
+- **Traefik:** routes everything on `:443` by hostname. Without it, a public port per service.
+- **Helm:** tracks chart versions and overrides; `helm rollback` undoes a bad upgrade. Without it, applying 1,000-line YAML blind.
+- **HCP Terraform:** shared, locked state; plans on PR, applies on merge. Without it, state on one laptop.
+- **ArgoCD:** syncs the cluster to Git; rollback is `git revert`. Without it, `kubectl apply` from a laptop.
+- **HPA and PDB:** at least 2 replicas (up to 3), only one evicted at a time, so one crash doesn't take the site down. Limit: both pods share one node, so a node failure still does (and a drain stalls).
+- **Alertmanager routing:** warnings and criticals go to Discord. Without it, Grafana was OOMKilled about 30 times in a week unnoticed.
+- **Dead man's switch:** the always-firing `Watchdog` alert pings healthchecks.io every minute; silence raises the alarm. Layers: UptimeRobot (outside), Alertmanager (inside), healthchecks.io (the monitoring itself).
+- **UptimeRobot as code:** the monitor is reviewed in PRs and `terraform plan` catches UI edits. Without it, settings live only in a dashboard.
+- **Docker + GitHub Actions:** HTML is baked into an image and pushed to GHCR on every merge. Without it, a 600-line ConfigMap.

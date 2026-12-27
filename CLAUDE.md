@@ -23,6 +23,14 @@ Every infra change goes through code in this repo — never the Hetzner/Cloudfla
 - `terraform plan` must show no changes after any infra work; drift means something was done by hand and must be codified or reverted.
 - If a manual step is truly unavoidable (e.g. break-glass), codify it in the same session and note why in the commit.
 
+## Docs Style
+
+Christian skims docs, so keep them short.
+- Open every section with one or two plain sentences: what it is and why.
+- Then short bullets or a table, not paragraphs. One idea per bullet.
+- Keep what someone running the site needs (commands, permissions, secret names, steps); cut background and repeats.
+- Change write-ups in `docs/changes/`: a one-line summary, what changed, why, rollback. Lessons in `docs/lessons-learned.md`: problem, fix, and a lesson only if it's new.
+
 ## Stack
 
 - **Infra-as-code:** Terraform (hcloud + cloudflare + uptimerobot providers) in `terraform/`
