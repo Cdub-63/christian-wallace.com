@@ -30,21 +30,22 @@
       align-items: start;
     }
 
-    .comp figure { overflow: hidden; border-radius: var(--r-card); background: var(--subtle); }
+    /* Photos come from the printed comp card; the white-backdrop digitals need a hairline so they don't melt into the page */
+    .comp figure { overflow: hidden; border-radius: var(--r-card); background: var(--subtle); border: 1px solid var(--line); }
     .comp img { width: 100%; object-fit: cover; }
 
     .comp-lead { grid-row: span 2; }
-    .comp-lead img { aspect-ratio: 841 / 1080; }
-    .comp-side img { aspect-ratio: 359 / 553; }
+    .comp-lead img { aspect-ratio: 1000 / 1394; }
+    .comp-side img { aspect-ratio: 726 / 954; }
 
     .comp-row {
       grid-column: 1 / -1;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
     }
 
-    .comp-row img { aspect-ratio: 359 / 545; }
+    .comp-row img { aspect-ratio: 726 / 954; }
 
     .stats {
       display: grid;
@@ -57,6 +58,8 @@
     .stats div { padding: 1rem 1.25rem; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin: -1px 0 0 -1px; }
     .stats dt { font-size: 0.85rem; color: var(--faint); }
     .stats dd { font-size: 1.5rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    /* Seven stats: the last one takes the full row instead of leaving empty cells */
+    .stats div:last-child { grid-column: 1 / -1; }
 
     .comp-cta { grid-column: 1 / -1; padding-top: 0.5rem; }
 
@@ -87,6 +90,7 @@
       .comp { grid-template-columns: 1fr; }
       .comp-lead { grid-row: auto; }
       .stats { grid-template-columns: repeat(2, 1fr); }
+      .comp-row { gap: 0.5rem; }
       .contact-list a { flex-direction: column; align-items: start; gap: 0.25rem; }
       .contact-handle { text-align: left; }
     }
@@ -115,10 +119,11 @@
     <div class="wrap">
       <div class="section-head"><h2 class="h2">Modeling</h2></div>
       <div class="comp">
-        <figure class="comp-lead"><img src="/images/model-portrait.jpg" alt="Christian in a black overcoat and turtleneck, seated at a bar and looking off to the side" width="841" height="1080" loading="lazy"></figure>
-        <figure class="comp-side"><img src="/images/model-street.jpg" alt="Christian in a white tank top and olive trousers, standing beside yellow and green bar stools" width="359" height="553" loading="lazy"></figure>
+        <figure class="comp-lead"><img src="/images/comp-front.webp" alt="Christian smiling with his chin resting on his fist, wearing a burgundy and blue patterned cardigan over a white tee against a brown backdrop" width="1000" height="1394" loading="lazy"></figure>
+        <figure class="comp-side"><img src="/images/comp-full.webp" alt="Full-length shot of Christian in a black tank top, black jeans and boots against a white backdrop" width="726" height="954" loading="lazy"></figure>
         <dl class="stats">
           <div><dt>Height</dt><dd>6&#8242;4&#8243;</dd></div>
+          <div><dt>Suit</dt><dd>44XL</dd></div>
           <div><dt>Waist</dt><dd>33</dd></div>
           <div><dt>Inseam</dt><dd>34</dd></div>
           <div><dt>Shoe</dt><dd>13</dd></div>
@@ -126,10 +131,11 @@
           <div><dt>Eyes</dt><dd>Brown</dd></div>
         </dl>
         <div class="comp-row">
-          <figure><img src="/images/model-gym.jpg" alt="Christian pressing two dumbbells overhead in a gym" width="359" height="553" loading="lazy"></figure>
-          <figure><img src="/images/model-boat.jpg" alt="Christian in a white linen shirt and sunglasses, sitting on the deck of a boat beside a rocky coast" width="359" height="536" loading="lazy"></figure>
+          <figure><img src="/images/comp-physique.webp" alt="Christian shirtless with his hands behind his back, smiling at the camera" width="726" height="954" loading="lazy"></figure>
+          <figure><img src="/images/comp-cardigan.webp" alt="Christian in a burgundy patterned cardigan, white tee and tan trousers, looking to the side against a brown backdrop" width="726" height="954" loading="lazy"></figure>
+          <figure><img src="/images/comp-profile.webp" alt="Christian in a black tank top, smiling over his shoulder with his arm tattoo in view" width="726" height="954" loading="lazy"></figure>
         </div>
-        <div class="comp-cta actions"><a href="mailto:christian.wallace63@gmail.com?subject=Booking%20inquiry" class="btn">Booking inquiries</a></div>
+        <div class="comp-cta actions"><a href="mailto:christian.wallace63@gmail.com?subject=Booking%20inquiry" class="btn">Booking inquiries</a><a href="/christian-wallace-comp-card.pdf" class="btn secondary" download>Download comp card</a></div>
       </div>
     </div>
   </section>
