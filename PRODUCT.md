@@ -49,7 +49,7 @@ The site itself runs on infrastructure Christian built and operates: a k3s clust
 
 - Engineering facts in `site/engineering.html` and `site/resume.html`: 10 years in networking and cloud platform engineering; Instructure platform of 40 EKS clusters across 8 AWS regions and 433 ArgoCD deployments; Transit Gateway mesh migration (34 TGWs, 9 regions, zero customer-impacting incidents); zero-trust access rollout; security tooling and incident response.
 - Homelab write-up: `site/atlas.html`.
-- Photos: `site/images/headshot.webp`, `model-portrait.jpg`, `model-street.jpg`, `model-gym.jpg`, `model-boat.jpg` (the last three are 359px wide crops; higher-resolution originals would help).
+- Photos: `site/images/headshot.webp`, `model-street.jpg` (359px wide crop, used on the home page), and the comp card set on the Human page: `comp-front.webp`, `comp-full.webp`, `comp-physique.webp`, `comp-cardigan.webp`, `comp-profile.webp` (cropped from the December 2026 printed comp card).
 - Modeling measurements on `site/human.html`.
 - Links: GitHub Cdub-63, LinkedIn, Instagram @itscdub63, email.
 - No testimonials, press or client logos exist; do not invent any.
